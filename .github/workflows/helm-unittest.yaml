@@ -12,6 +12,10 @@ jobs:
 
       - name: Setup Helm
         uses: Azure/setup-helm@v4.3.0
+        with:
+          # Helm 4 refuses to install the helm-unittest plugin from git without
+          # --verify=false; stay on Helm 3 until the plugin supports verification.
+          version: v3.22.1
 
       - name: Install helm unittest
         run: |
