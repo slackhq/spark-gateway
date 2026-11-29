@@ -51,6 +51,8 @@ gateway:
 
   enableSwaggerUI: true
 
+  enableUI: true
+
 # database credentials are set via databaseCredentials map
 database:
   enable: false

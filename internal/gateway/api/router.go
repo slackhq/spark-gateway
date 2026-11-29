@@ -9,12 +9,14 @@ import (
 	"github.com/slackhq/spark-gateway/internal/gateway/api/middleware"
 	"github.com/slackhq/spark-gateway/internal/gateway/api/swagger"
 	v1 "github.com/slackhq/spark-gateway/internal/gateway/api/v1"
+	"github.com/slackhq/spark-gateway/internal/gateway/repository"
 	"github.com/slackhq/spark-gateway/internal/gateway/service"
+	"github.com/slackhq/spark-gateway/internal/gateway/ui"
 	"github.com/slackhq/spark-gateway/internal/shared/config"
 	sgMiddleware "github.com/slackhq/spark-gateway/internal/shared/middleware"
 )
 
-func NewRouter(sgConf *config.SparkGatewayConfig, appService service.GatewayApplicationService, livyService service.LivyApplicationService) (*gin.Engine, error) {
+func NewRouter(sgConf *config.SparkGatewayConfig, clusterRepo repository.ClusterRepository, appService service.GatewayApplicationService, livyService service.LivyApplicationService) (*gin.Engine, error) {
 
 	router := gin.Default()
 
@@ -27,6 +29,10 @@ func NewRouter(sgConf *config.SparkGatewayConfig, appService service.GatewayAppl
 		swagger.RegisterSwaggerRoutes(rootGroup)
 	}
 
+	if sgConf.GatewayConfig.EnableUI {
+		ui.RegisterUIRoutes(router)
+	}
+
 	// Versioned routes
 	v1Group := router.Group("/api/v1")
 	v1Group.Use(sgMiddleware.ApplicationErrorHandler)
@@ -35,6 +41,7 @@ func NewRouter(sgConf *config.SparkGatewayConfig, appService service.GatewayAppl
 	}
 
 	v1.RegisterGatewayApplicationRoutes(v1Group, sgConf, appService)
+	v1.RegisterClusterRoutes(v1Group, clusterRepo)
 
 	if sgConf.LivyConfig.Enable {
 		livyGroup := router.Group("/api/livy")

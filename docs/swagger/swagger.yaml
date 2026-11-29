@@ -521,6 +521,21 @@ definitions:
           More info: https://examples.k8s.io/mysql-cinder-pd/README.md
         type: string
     type: object
+  v1.ClusterSummary:
+    properties:
+      id:
+        type: string
+      masterURL:
+        type: string
+      name:
+        type: string
+      namespaces:
+        items:
+          $ref: '#/definitions/v1.NamespaceSummary'
+        type: array
+      routingWeight:
+        type: number
+    type: object
   v1.ClusterTrustBundleProjection:
     properties:
       labelSelector:
@@ -2085,6 +2100,15 @@ definitions:
           server is the hostname or IP address of the NFS server.
           More info: https://kubernetes.io/docs/concepts/storage/volumes#nfs
         type: string
+    type: object
+  v1.NamespaceSummary:
+    properties:
+      id:
+        type: string
+      name:
+        type: string
+      routingWeight:
+        type: number
     type: object
   v1.NodeAffinity:
     properties:
@@ -6803,6 +6827,26 @@ paths:
       summary: Get GatewayApplication status
       tags:
       - Applications
+  /v1/clusters:
+    get:
+      consumes:
+      - application/json
+      description: Lists the Kubernetes clusters and namespaces configured in Spark
+        Gateway.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: List of ClusterSummary objects
+          schema:
+            items:
+              $ref: '#/definitions/v1.ClusterSummary'
+            type: array
+      security:
+      - BasicAuth: []
+      summary: List configured clusters
+      tags:
+      - Clusters
 securityDefinitions:
   BasicAuth:
     type: basic

@@ -1,3 +1,11 @@
+FROM node:24-alpine AS ui
+
+WORKDIR /src/frontend
+COPY frontend/package.json frontend/package-lock.json ./
+RUN npm ci
+COPY frontend/ ./
+RUN mkdir -p ../internal/gateway/ui/dist && npm run build
+
 FROM golang:1.26.10 AS build
 
 ENV GOOS=linux \
@@ -5,6 +13,7 @@ ENV GOOS=linux \
     CGO_ENABLED=0
 
 COPY . /src
+COPY --from=ui /src/internal/gateway/ui/dist /src/internal/gateway/ui/dist
 
 WORKDIR /src/
 
