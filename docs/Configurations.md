@@ -170,6 +170,13 @@ Enables Swagger UI for REST API Docs. The UI will be accessible at `/docs` endpo
 
 Example: `enableSwaggerUI: true`
 
+#### `enableUI`
+Enables the read-only web UI for browsing clusters and applications. The UI is served at `/ui` (and `/` redirects to it).
+The UI's static assets are public; the data it shows comes from `/api/v1`, so it is subject to the same `middleware`
+authentication as the REST API. See [frontend/README.md](../frontend/README.md) for local development.
+
+Example: `enableUI: true`
+
 ## SparkManager Configuration
 
 ### `sparkManager`

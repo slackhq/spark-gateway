@@ -1,0 +1,4 @@
+.git
+**/node_modules
+internal/gateway/ui/dist/*
+!internal/gateway/ui/dist/.gitkeep

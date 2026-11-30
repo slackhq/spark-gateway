@@ -33,3 +33,8 @@ config/local.yaml
 .run/
 
 .DS_Store
+
+# Frontend: built UI is embedded into the gateway binary at build time
+frontend/node_modules/
+internal/gateway/ui/dist/*
+!internal/gateway/ui/dist/.gitkeep

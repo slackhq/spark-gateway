@@ -113,6 +113,7 @@ type GatewayConfig struct {
 	Middleware         []MiddlewareDefinition    `koanf:"middleware"`
 	StatusUrlTemplates domain.StatusUrlTemplates `koanf:"statusUrlTemplates"`
 	EnableSwaggerUI    bool                      `koanf:"enableSwaggerUI"`
+	EnableUI           bool                      `koanf:"enableUI"`
 }
 
 func (g *GatewayConfig) Key() string {

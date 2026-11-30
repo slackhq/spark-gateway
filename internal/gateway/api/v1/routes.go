@@ -2,6 +2,7 @@ package v1
 
 import (
 	"github.com/gin-gonic/gin"
+	"github.com/slackhq/spark-gateway/internal/gateway/repository"
 	"github.com/slackhq/spark-gateway/internal/gateway/service"
 	"github.com/slackhq/spark-gateway/internal/shared/config"
 )
@@ -19,5 +20,13 @@ func RegisterGatewayApplicationRoutes(rg *gin.RouterGroup, sgConf *config.SparkG
 
 	rg.GET("/applications/:gatewayId/status", h.Status)
 	rg.GET("/applications/:gatewayId/logs", h.Logs)
+
+}
+
+func RegisterClusterRoutes(rg *gin.RouterGroup, clusterRepo repository.ClusterRepository) {
+
+	h := NewClusterHandler(clusterRepo)
+
+	rg.GET("/clusters", h.List)
 
 }

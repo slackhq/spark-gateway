@@ -97,7 +97,7 @@ func NewGateway(ctx context.Context, sgConfig *config.SparkGatewayConfig, sparkM
 		livyService = service.NewLivyService(appService, livyDB, sgConfig.LivyConfig.DefaultNamespace, sgConfig.GatewayConfig.StatusUrlTemplates)
 	}
 
-	router, err := api.NewRouter(sgConfig, appService, livyService)
+	router, err := api.NewRouter(sgConfig, localClusterRepo, appService, livyService)
 	if err != nil {
 		return nil, err
 	}

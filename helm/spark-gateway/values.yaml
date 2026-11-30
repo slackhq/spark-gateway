@@ -59,6 +59,8 @@ config:
 
     enableSwaggerUI: true
 
+    enableUI: true
+
   sparkManager:
     clusterAuthType: serviceaccount
 

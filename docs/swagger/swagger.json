@@ -490,6 +490,37 @@
                     }
                 }
             }
+        },
+        "/v1/clusters": {
+            "get": {
+                "security": [
+                    {
+                        "BasicAuth": []
+                    }
+                ],
+                "description": "Lists the Kubernetes clusters and namespaces configured in Spark Gateway.",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Clusters"
+                ],
+                "summary": "List configured clusters",
+                "responses": {
+                    "200": {
+                        "description": "List of ClusterSummary objects",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "$ref": "#/definitions/v1.ClusterSummary"
+                            }
+                        }
+                    }
+                }
+            }
         }
     },
     "definitions": {
@@ -1080,6 +1111,29 @@
                 "volumeID": {
                     "description": "volumeID used to identify the volume in cinder.\nMore info: https://examples.k8s.io/mysql-cinder-pd/README.md",
                     "type": "string"
+                }
+            }
+        },
+        "v1.ClusterSummary": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "masterURL": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "namespaces": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/v1.NamespaceSummary"
+                    }
+                },
+                "routingWeight": {
+                    "type": "number"
                 }
             }
         },
@@ -2342,6 +2396,20 @@
                 "server": {
                     "description": "server is the hostname or IP address of the NFS server.\nMore info: https://kubernetes.io/docs/concepts/storage/volumes#nfs",
                     "type": "string"
+                }
+            }
+        },
+        "v1.NamespaceSummary": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "string"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "routingWeight": {
+                    "type": "number"
                 }
             }
         },
